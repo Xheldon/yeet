@@ -1,0 +1,11 @@
+{
+  "display_name": "Yeet Bridge Server",
+  "description": "Exposes an authenticated local REST API and localhost QR pairing page for Yeet.",
+  "command": "./yeet-bridge",
+  "args": [],
+  "restart_policy": "always",
+  "env": {
+    "YEET_BRIDGE_HOST": "0.0.0.0",
+    "YEET_BRIDGE_PORT": "27125"
+  }
+}

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="68 48 256 312">
+  <style>
+    .band { stroke: #2D1882; fill: #2D1882; }
+    .band-stroke { stroke: #2D1882; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .band { stroke: #938BFF; fill: #938BFF; }
+      .band-stroke { stroke: #938BFF; fill: none; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="r" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#007BFF" />
+      <stop offset="28%" stop-color="#00C4FF" />
+      <stop offset="44%" stop-color="#4CE062" />
+      <stop offset="56%" stop-color="#FFE121" />
+      <stop offset="68%" stop-color="#FF7A1A" />
+      <stop offset="82%" stop-color="#FF2E88" />
+      <stop offset="100%" stop-color="#7C4DFF" />
+    </linearGradient>
+  </defs>
+  <path class="band-stroke" d="M 110 92 Q 173 71 282 170" stroke-width="15" stroke-linecap="round" />
+  <path d="M 182 346 C 167 346, 158 335, 158 320 L 158 228 C 158 214, 150 202, 138 182 L 92 98 C 84 82, 93 64, 110 62 C 122 61, 132 68, 138 80 L 172 146 C 177 156, 187 156, 192 146 L 228 80 C 234 68, 245 61, 257 63 C 273 65, 281 83, 272 98 L 226 182 C 214 202, 206 214, 206 228 L 206 320 C 206 335, 197 346, 182 346 Z" fill="url(#r)" />
+  <path class="band-stroke" d="M 254 92 Q 333 113 282 170" stroke-width="15" stroke-linecap="round" />
+  <rect class="band" x="84" y="84" width="52" height="16" rx="8" stroke="none" transform="rotate(-24, 110, 92)" />
+  <rect class="band" x="228" y="84" width="52" height="16" rx="8" stroke="none" transform="rotate(24, 254, 92)" />
+  <g transform="translate(282, 170) rotate(-58)">
+    <rect class="band" x="-25" y="-11" width="50" height="22" rx="11" stroke="none" />
+  </g>
+</svg>
