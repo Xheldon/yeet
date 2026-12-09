@@ -1,0 +1,14 @@
+{
+  "name": "yeet-bridge",
+  "displayName": "Yeet Bridge",
+  "description": "Cross-platform local HTTP bridge (Sidecar) with QR pairing for dispatching tasks to Antigravity projects and conversations from Yeet.",
+  "version": "0.2.0",
+  "logo": "assets/logo.svg",
+  "homepage": "https://yeet.xheldon.com",
+  "repository": "https://github.com/Xheldon/yeet",
+  "license": "MIT",
+  "author": {
+    "name": "Xheldon",
+    "email": "xheldondev@gmail.com"
+  }
+}

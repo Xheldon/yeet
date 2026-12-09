@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Privacy Policy · Yeet</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="stylesheet" href="styles.css?v=4" />
+  </head>
+  <body>
+    <header class="site-header scrolled">
+      <div class="wrap nav-inner">
+        <a class="brand" href="index.html">
+          <span>Yeet</span>
+        </a>
+        <nav class="nav-links" aria-label="Back">
+          <a href="index.html">Home / 首页</a>
+          <a href="guide.html">Guide / 使用指南</a>
+          <a href="https://github.com/Xheldon/yeet" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap prose">
+      <h1>Privacy Policy / 隐私政策</h1>
+      <p>Effective Date / 生效日期: December 9, 2026</p>
+
+      <h2>1. Zero Official Servers &amp; Zero Tracking</h2>
+      <p>
+        Yeet is a local-first application. The developer does not operate any central account system, analytics tracker, advertising SDK, or cloud relay server. We do not collect, log, or sell your personal data, lookup history, prompts, or shared attachments.
+      </p>
+      <p>
+        Yeet 是一款本地优先应用。开发者不运营账号系统、统计埋点、广告 SDK 或官方中转服务器，不会收集、记录或出售你的个人数据、查词历史、提示词或分享附件。
+      </p>
+
+      <h2>2. API Keys &amp; Local Storage</h2>
+      <ul>
+        <li>Your AI provider API keys (OpenAI, Gemini, Groq, DeepSeek, or custom OpenAI-compatible endpoints) and desktop pairing tokens are stored strictly in the Apple Keychain on your device.</li>
+        <li>Offline dictionary lookups (EN↔ZH) run 100% locally on-device with no network requests.</li>
+        <li>AI requests go directly from your device to the third-party model endpoint you explicitly configured, subject to that provider's privacy policy.</li>
+      </ul>
+
+      <h2>3. Desktop Bridge &amp; Optional Self-Hosted Relay</h2>
+      <ul>
+        <li>When connected on local Wi-Fi, Tailscale, or Surge Ponte, tasks and attachments travel directly between your iPhone/iPad and your own desktop running the open-source <span class="inline-code">yeet-bridge</span> plugin.</li>
+        <li>If you choose to deploy the optional Cloudflare Workers relay template from <a class="link-quiet" href="https://github.com/Xheldon/yeet/tree/main/relay" target="_blank" rel="noopener">github.com/Xheldon/yeet</a>, it runs solely inside your own Cloudflare account.</li>
+      </ul>
+
+      <h2>4. Device Permissions</h2>
+      <ul>
+        <li><strong>Camera</strong>: Used solely to scan desktop pairing QR codes.</li>
+        <li><strong>Local Network</strong>: Used solely to discover and connect to your desktop bridge over local Wi-Fi (Bonjour).</li>
+        <li><strong>Microphone &amp; Speech Recognition</strong>: Used only when you explicitly tap voice dictation inside custom task tabs.</li>
+      </ul>
+
+      <h2>5. Contact / 联系方式</h2>
+      <p>
+        Questions or privacy inquiries can be sent to
+        <a class="link-quiet" href="mailto:xheldondev@gmail.com">xheldondev@gmail.com</a>
+        or opened via GitHub Issues at
+        <a class="link-quiet" href="https://github.com/Xheldon/yeet/issues" target="_blank" rel="noopener">github.com/Xheldon/yeet/issues</a>.
+      </p>
+    </main>
+  </body>
+</html>

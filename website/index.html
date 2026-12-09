@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Yeet · iOS Lookup, System Translate &amp; Local Agent Bridge</title>
+    <meta
+      name="description"
+      content="Yeet turns the iOS Share Sheet and system Translate menu into a zero-relay remote for your Mac's Antigravity agent, alongside a 0ms offline EN↔ZH dictionary and BYOK AI lookup."
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="styles.css?v=4" />
+  </head>
+  <body>
+    <header class="site-header" id="site-header">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#top" aria-label="Yeet home">
+          <svg class="brand-mark" viewBox="68 48 256 312" aria-hidden="true">
+            <defs>
+              <linearGradient id="navRainbow" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#007BFF" />
+                <stop offset="28%" stop-color="#00C4FF" />
+                <stop offset="44%" stop-color="#4CE062" />
+                <stop offset="56%" stop-color="#FFE121" />
+                <stop offset="68%" stop-color="#FF7A1A" />
+                <stop offset="82%" stop-color="#FF2E88" />
+                <stop offset="100%" stop-color="#7C4DFF" />
+              </linearGradient>
+            </defs>
+            <path d="M 110 92 Q 173 71 282 170" fill="none" stroke="var(--band)" stroke-width="14" stroke-linecap="round" />
+            <path
+              d="M 182 346 C 167 346, 158 335, 158 320 L 158 228 C 158 214, 150 202, 138 182 L 92 98 C 84 82, 93 64, 110 62 C 122 61, 132 68, 138 80 L 172 146 C 177 156, 187 156, 192 146 L 228 80 C 234 68, 245 61, 257 63 C 273 65, 281 83, 272 98 L 226 182 C 214 202, 206 214, 206 228 L 206 320 C 206 335, 197 346, 182 346 Z"
+              fill="url(#navRainbow)"
+            />
+            <path d="M 254 92 Q 333 113 282 170" fill="none" stroke="var(--band)" stroke-width="14" stroke-linecap="round" />
+            <rect x="84" y="84" width="52" height="16" rx="8" fill="var(--band)" transform="rotate(-24, 110, 92)" />
+            <rect x="228" y="84" width="52" height="16" rx="8" fill="var(--band)" transform="rotate(24, 254, 92)" />
+            <g transform="translate(282, 170) rotate(-58)">
+              <rect x="-25" y="-11" width="50" height="22" rx="11" fill="var(--band)" />
+            </g>
+          </svg>
+          <span>Yeet</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#quickstart" data-i18n="nav.quickstart">Quick Start</a>
+          <a href="guide.html" data-i18n="nav.guide">User Guide</a>
+          <a href="#capabilities" data-i18n="nav.capabilities">Capabilities</a>
+          <a href="https://github.com/Xheldon/yeet" target="_blank" rel="noopener">GitHub</a>
+          <a href="privacy.html" data-i18n="nav.privacy">Privacy</a>
+        </nav>
+
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="wrap">
+          <svg
+            class="hero-mark"
+            id="hero-slingshot"
+            viewBox="68 48 256 312"
+            role="img"
+            aria-label="Yeet animated slingshot logo"
+          >
+            <defs>
+              <linearGradient id="heroRainbow" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#007BFF" />
+                <stop offset="28%" stop-color="#00C4FF" />
+                <stop offset="44%" stop-color="#4CE062" />
+                <stop offset="56%" stop-color="#FFE121" />
+                <stop offset="68%" stop-color="#FF7A1A" />
+                <stop offset="82%" stop-color="#FF2E88" />
+                <stop offset="100%" stop-color="#7C4DFF" />
+              </linearGradient>
+              <linearGradient id="heroLaunchTrail" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#7C4DFF" stop-opacity="0" />
+                <stop offset="45%" stop-color="#00C4FF" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="#FF2E88" stop-opacity="0.82" />
+              </linearGradient>
+              <linearGradient id="heroBandStretched" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#6366F1" />
+                <stop offset="50%" stop-color="#8B5CF6" />
+                <stop offset="100%" stop-color="#EC4899" />
+              </linearGradient>
+              <filter id="heroPaperShadow" x="-45%" y="-45%" width="190%" height="190%">
+                <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#111318" flood-opacity="0.28" />
+              </filter>
+            </defs>
+
+            <g id="sling-trail" opacity="0">
+              <path
+                id="sling-trail-main"
+                d=""
+                fill="none"
+                stroke="url(#heroLaunchTrail)"
+                stroke-width="6.5"
+                stroke-linecap="round"
+                stroke-dasharray="16 10"
+              />
+              <path
+                id="sling-trail-sub"
+                d=""
+                fill="none"
+                stroke="url(#heroLaunchTrail)"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                opacity="0.52"
+              />
+            </g>
+
+            <path
+              id="sling-band-back"
+              d="M 110 92 Q 173 71 282 170"
+              fill="none"
+              stroke="var(--band)"
+              stroke-width="14"
+              stroke-linecap="round"
+            />
+
+            <g id="sling-fork">
+              <path
+                d="M 182 346 C 167 346, 158 335, 158 320 L 158 228 C 158 214, 150 202, 138 182 L 92 98 C 84 82, 93 64, 110 62 C 122 61, 132 68, 138 80 L 172 146 C 177 156, 187 156, 192 146 L 228 80 C 234 68, 245 61, 257 63 C 273 65, 281 83, 272 98 L 226 182 C 214 202, 206 214, 206 228 L 206 320 C 206 335, 197 346, 182 346 Z"
+                fill="url(#heroRainbow)"
+              />
+              <rect x="84" y="84" width="52" height="16" rx="8" fill="var(--band)" transform="rotate(-24, 110, 92)" />
+              <rect x="228" y="84" width="52" height="16" rx="8" fill="var(--band)" transform="rotate(24, 254, 92)" />
+            </g>
+
+            <path
+              id="sling-band-front"
+              d="M 254 92 Q 333 113 282 170"
+              fill="none"
+              stroke="var(--band)"
+              stroke-width="14"
+              stroke-linecap="round"
+            />
+
+            <g
+              id="sling-ticks"
+              opacity="0"
+              stroke="#6366F1"
+              stroke-width="3.6"
+              stroke-linecap="round"
+            >
+              <line x1="-18" y1="6" x2="-4" y2="2" />
+              <line x1="-10" y1="22" x2="2" y2="12" />
+              <line x1="6" y1="28" x2="10" y2="15" />
+            </g>
+
+            <g id="sling-ball" opacity="0" filter="url(#heroPaperShadow)">
+              <polygon
+                points="-24,-10 -15,-25 3,-27 21,-17 28,-1 22,18 5,27 -14,23 -26,9"
+                fill="#FAF7F0"
+                stroke="#B8B0A0"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <polygon points="-24,-10 -15,-25 3,-27 -2,-8 -14,-2" fill="#FFFFFF" />
+              <polygon points="3,-27 21,-17 28,-1 11,-4 -2,-8" fill="#ECE6DA" />
+              <polygon points="-14,-2 -2,-8 11,-4 7,12 -9,10" fill="#F5F1E8" />
+              <polygon points="11,-4 28,-1 22,18 5,27 7,12" fill="#D5CEC0" />
+              <polygon points="-26,9 -14,-2 -9,10 7,12 5,27 -14,23" fill="#E2DBD0" />
+              <path
+                d="M -15,-25 L -2,-8 L 11,-4 L 22,18 M -2,-8 L -14,-2 L -9,10 L 7,12 L 11,-4 M -9,10 L -14,23 M 7,12 L 5,27"
+                fill="none"
+                stroke="#9C9383"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                opacity="0.88"
+              />
+              <path
+                d="M -11,-15 L -1,-16 M -8,-10 L 1,-11 M -10,3 L 2,4 M -6,15 L 3,16"
+                fill="none"
+                stroke="#3B82F6"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                opacity="0.62"
+              />
+            </g>
+
+            <g id="sling-pouch" transform="translate(282, 170) rotate(-58)">
+              <rect x="-25" y="-11" width="50" height="22" rx="11" fill="var(--band)" />
+            </g>
+
+            <g id="sling-burst" opacity="0">
+              <circle id="sling-spark-0" cx="0" cy="0" r="5" fill="#00C4FF" />
+              <circle id="sling-spark-1" cx="0" cy="0" r="4.2" fill="#FFE121" />
+              <circle id="sling-spark-2" cx="0" cy="0" r="3.8" fill="#FF2E88" />
+              <circle id="sling-spark-3" cx="0" cy="0" r="4.5" fill="#7C4DFF" />
+            </g>
+          </svg>
+
+          <h1 data-i18n="hero.title">Yeet it straight to your Mac.</h1>
+          <p class="hero-sub" data-i18n="hero.sub">
+            Turn iOS Share and system Translate into a zero-relay remote for Antigravity, with a 0ms offline EN↔ZH dictionary and BYOK AI lookup.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn-primary" href="https://testflight.apple.com/join/zrs3MFEd" target="_blank" rel="noopener" id="hero-cta" data-i18n="hero.cta">Join Open TestFlight</a>
+            <a class="link-quiet" href="guide.html" data-i18n="hero.secondary">Read User Guide</a>
+          </div>
+
+          <figure class="stage-frame">
+            <video
+              id="demo-video"
+              src="assets/demo-en.mp4"
+              poster="assets/poster-en.webp"
+              width="1280"
+              height="720"
+              controls
+              playsinline
+              preload="metadata"
+              style="display:block;width:100%;height:auto;aspect-ratio:16/9;"
+              aria-label="Yeet product demo video"
+            ></video>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="quickstart">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 data-i18n="setup.title">Set up Yeet in 3 steps</h2>
+            <p data-i18n="setup.sub">
+              Yeet never routes your requests through a vendor server. Install the open-source bridge on your computer, scan once on iPhone, and optionally attach your own remote path.
+            </p>
+          </div>
+
+          <div class="setup-grid">
+            <ol class="steps-list">
+              <li class="step-item">
+                <h3 class="step-title">
+                  <span class="step-num">1.</span>
+                  <span data-i18n="setup.s1.title">Install yeet-bridge on your Mac or Windows</span>
+                </h3>
+                <p class="step-desc" data-i18n="setup.s1.desc">
+                  Install the open-source Antigravity bridge plugin from GitHub (requires Go 1.22+). It runs locally on port 27125 and never phones home.
+                </p>
+                <div class="cmd-box">
+                  <code id="cmd-install">curl -fsSL https://raw.githubusercontent.com/Xheldon/yeet/main/bridge/install.sh | bash</code>
+                  <button class="copy-btn" type="button" data-copy="cmd-install" data-i18n="copy">Copy</button>
+                </div>
+                <p class="step-note" data-i18n-html="setup.s1.note">
+                  Restart Antigravity, then open <span class="inline-code">http://127.0.0.1:27125/pair</span> (or ask Antigravity for the Yeet pairing QR code).
+                </p>
+              </li>
+
+              <li class="step-item">
+                <h3 class="step-title">
+                  <span class="step-num">2.</span>
+                  <span data-i18n="setup.s2.title">Install Yeet on iPhone and scan the QR code</span>
+                </h3>
+                <p class="step-desc" data-i18n="setup.s2.desc">
+                  Open Yeet, go to Settings → Models &amp; Devices, and tap Scan QR to connect. Over the same local Wi-Fi, Yeet discovers your computer over Bonjour and works immediately with zero extra configuration.
+                </p>
+                <p class="step-note" data-i18n-html="setup.s2.note">
+                  Need help adding AI models, custom Tabs, or task services? See the <a class="link-quiet" href="guide.html">illustrated User Guide</a>.
+                </p>
+              </li>
+
+              <li class="step-item">
+                <h3 class="step-title">
+                  <span class="step-num">3.</span>
+                  <span data-i18n="setup.s3.title">Connect away from home (Optional)</span>
+                </h3>
+                <p class="step-desc" data-i18n="setup.s3.desc">
+                  Need to dispatch tasks over 5G or outside your home network? Pick whichever private path fits your workflow:
+                </p>
+
+                <div class="mode-tabs" role="tablist" aria-label="Remote connection methods">
+                  <button class="mode-tab" type="button" role="tab" id="tab-cf" aria-controls="panel-cf" aria-selected="true" data-i18n="setup.tabs.cf">
+                    Cloudflare 1-Click
+                  </button>
+                  <button class="mode-tab" type="button" role="tab" id="tab-ts" aria-controls="panel-ts" aria-selected="false" data-i18n="setup.tabs.ts">
+                    Tailscale / Surge Ponte
+                  </button>
+                  <button class="mode-tab" type="button" role="tab" id="tab-lan" aria-controls="panel-lan" aria-selected="false" data-i18n="setup.tabs.lan">
+                    Local Wi-Fi only
+                  </button>
+                </div>
+
+                <div class="mode-panel" role="tabpanel" id="panel-cf" aria-labelledby="tab-cf">
+                  <p data-i18n-html="setup.panels.cf">
+                    Deploy the open-source Workers + Durable Objects relay to your own Cloudflare free account ($0/mo, no credit card, no VPN conflicts). Paste the generated workers.dev URL into 127.0.0.1:27125/pair (leave RELAY_SECRET blank by default, or <a class="link-quiet" href="guide.html#pairing">configure an optional secret</a>) and rescan the QR code.
+                  </p>
+                  <div class="cf-deploy-wrap">
+                    <a
+                      class="cf-deploy-btn"
+                      href="https://deploy.workers.cloudflare.com/?url=https://github.com/Xheldon/yeet/tree/main/relay"
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true">
+                        <path
+                          d="M23.5 23H9.2c-2.6 0-4.7-2-4.7-4.5 0-2.2 1.6-4 3.8-4.4.6-3.1 3.4-5.4 6.7-5.4 3.5 0 6.4 2.5 6.8 5.9.5-.2 1.1-.3 1.7-.3 2.5 0 4.5 2 4.5 4.4 0 2.4-2 4.3-4.5 4.3z"
+                          fill="#FFFFFF"
+                        />
+                      </svg>
+                      <span data-i18n="setup.deployBtn">Deploy to Cloudflare</span>
+                    </a>
+                    <a class="link-quiet" href="https://github.com/Xheldon/yeet/tree/main/relay" target="_blank" rel="noopener" data-i18n="setup.inspectRelay">
+                      Inspect relay source
+                    </a>
+                  </div>
+                </div>
+
+                <div class="mode-panel" role="tabpanel" id="panel-ts" aria-labelledby="tab-ts" hidden>
+                  <p data-i18n="setup.panels.ts">
+                    Already running Tailscale? Expose your local bridge on your tailnet and refresh the pairing page to include the HTTPS endpoint automatically. Surge Ponte URLs are also supported directly on the pairing page.
+                  </p>
+                  <div class="cmd-box">
+                    <code id="cmd-ts">tailscale serve --bg 27125</code>
+                    <button class="copy-btn" type="button" data-copy="cmd-ts" data-i18n="copy">Copy</button>
+                  </div>
+                </div>
+
+                <div class="mode-panel" role="tabpanel" id="panel-lan" aria-labelledby="tab-lan" hidden>
+                  <p data-i18n="setup.panels.lan">
+                    No extra setup needed. As long as your iPhone and Mac are on the same Wi-Fi network, Yeet connects straight to your computer via Bonjour with zero external dependencies.
+                  </p>
+                </div>
+              </li>
+            </ol>
+
+            <aside class="phone-aside">
+              <div class="phone-bezel">
+                <div class="phone-screen">
+                  <div class="phone-island" aria-hidden="true"></div>
+                  <img
+                    id="pair-img"
+                    src="assets/pair-en.webp?v=3"
+                    width="560"
+                    height="1218"
+                    loading="lazy"
+                    alt="Yeet Models and Devices settings screen with Scan QR to connect"
+                  />
+                </div>
+              </div>
+              <p class="phone-caption" data-i18n="setup.caption">
+                Settings → Models &amp; Devices in Yeet on iPhone
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="capabilities">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 data-i18n="cap.title">Built into the system surfaces you already use</h2>
+            <p data-i18n="cap.sub">
+              One native iOS tool that bridges quick reading lookups and real desktop agent work without breaking flow.
+            </p>
+          </div>
+
+          <div class="feature-rows">
+            <article class="feature-row">
+              <h3 data-i18n="cap.r1.title">Share articles and crash screenshots straight to Antigravity</h3>
+              <p data-i18n="cap.r1.desc">
+                Share any webpage from Safari or bug screenshot from Photos through the iOS Share Sheet, pick a preset prompt, and hit Yeet. Your Mac receives the task and attachments live in the target project while you keep reading.
+              </p>
+            </article>
+
+            <article class="feature-row">
+              <h3 data-i18n="cap.r2.title">Turn the iOS system Translate menu into a research trigger</h3>
+              <p data-i18n="cap.r2.desc">
+                Set Yeet as your default iOS translation app. Highlight any word or technical concept in Safari, tap Translate, and either inspect it on the spot or spawn a deep-dive study thread on your Mac without leaving the page.
+              </p>
+            </article>
+
+            <article class="feature-row">
+              <h3 data-i18n="cap.r3.title">0ms offline EN↔ZH dictionary, BYOK AI, and custom model tabs</h3>
+              <p data-i18n="cap.r3.desc">
+                Look up words instantly with the bundled offline dictionary (currently English ↔ Chinese only), switch to streaming BYOK AI explanations, or create one-tap custom tabs backed by OpenAI, Gemini, Groq, DeepSeek, or any OpenAI-compatible API.
+              </p>
+            </article>
+
+            <article class="feature-row">
+              <h3 data-i18n="cap.r4.title">Open networking stack and honest one-time pricing</h3>
+              <p data-i18n="cap.r4.desc">
+                Both yeet-bridge and the optional Cloudflare Workers relay are MIT open source in a single repository so you can audit every byte leaving your phone. Free during open TestFlight beta; one-time purchase when launching on the App Store. Yeet for macOS will launch for free.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing-band" id="testflight">
+        <div class="wrap">
+          <h2 data-i18n="close.title">Try Yeet on iPhone and iPad</h2>
+          <p data-i18n="close.sub">
+            Open TestFlight beta is free to test with zero signup. One-time purchase on App Store release, no subscription. Yeet for macOS will be free.
+          </p>
+          <div class="closing-actions">
+            <a
+              class="btn-primary"
+              id="testflight-cta"
+              href="https://testflight.apple.com/join/zrs3MFEd"
+              target="_blank"
+              rel="noopener"
+              data-i18n="close.cta"
+            >
+              Join Open TestFlight
+            </a>
+            <a class="link-quiet" href="https://github.com/Xheldon/yeet" target="_blank" rel="noopener" data-i18n="close.repo">
+              View source on GitHub
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>Yeet · Built by Xheldon</span>
+        <div class="footer-links">
+          <a href="guide.html" data-i18n="nav.guide">User Guide</a>
+          <a href="https://github.com/Xheldon/yeet" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Xheldon/yeet/tree/main/bridge" target="_blank" rel="noopener">yeet-bridge</a>
+          <a href="https://github.com/Xheldon/yeet/tree/main/relay" target="_blank" rel="noopener">Cloudflare Relay</a>
+          <a href="privacy.html" data-i18n="nav.privacy">Privacy</a>
+          <a href="mailto:xheldondev@gmail.com">xheldondev@gmail.com</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js?v=6"></script>
+  </body>
+</html>

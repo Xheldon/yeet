@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>User Guide · Yeet</title>
+    <meta
+      name="description"
+      content="Step-by-step illustrated guide for Yeet on iOS: adding AI models, scanning QR codes to pair your desktop, configuring optional Cloudflare RELAY_SECRET, managing Tabs, and setting Yeet as default iOS Translation app."
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="styles.css?v=4" />
+  </head>
+  <body>
+    <header class="site-header" id="site-header">
+      <div class="wrap nav-inner">
+        <a class="brand" href="index.html" aria-label="Yeet home">
+          <svg class="brand-mark" viewBox="68 48 256 312" aria-hidden="true">
+            <defs>
+              <linearGradient id="navRainbow" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#007BFF" />
+                <stop offset="28%" stop-color="#00C4FF" />
+                <stop offset="44%" stop-color="#4CE062" />
+                <stop offset="56%" stop-color="#FFE121" />
+                <stop offset="68%" stop-color="#FF7A1A" />
+                <stop offset="82%" stop-color="#FF2E88" />
+                <stop offset="100%" stop-color="#7C4DFF" />
+              </linearGradient>
+            </defs>
+            <path d="M 110 92 Q 173 71 282 170" fill="none" stroke="var(--band)" stroke-width="14" stroke-linecap="round" />
+            <path
+              d="M 182 346 C 167 346, 158 335, 158 320 L 158 228 C 158 214, 150 202, 138 182 L 92 98 C 84 82, 93 64, 110 62 C 122 61, 132 68, 138 80 L 172 146 C 177 156, 187 156, 192 146 L 228 80 C 234 68, 245 61, 257 63 C 273 65, 281 83, 272 98 L 226 182 C 214 202, 206 214, 206 228 L 206 320 C 206 335, 197 346, 182 346 Z"
+              fill="url(#navRainbow)"
+            />
+            <path d="M 254 92 Q 333 113 282 170" fill="none" stroke="var(--band)" stroke-width="14" stroke-linecap="round" />
+            <rect x="84" y="84" width="52" height="16" rx="8" fill="var(--band)" transform="rotate(-24, 110, 92)" />
+            <rect x="228" y="84" width="52" height="16" rx="8" fill="var(--band)" transform="rotate(24, 254, 92)" />
+            <g transform="translate(282, 170) rotate(-58)">
+              <rect x="-25" y="-11" width="50" height="22" rx="11" fill="var(--band)" />
+            </g>
+          </svg>
+          <span>Yeet</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="index.html#quickstart" data-i18n="nav.quickstart">Quick Start</a>
+          <a href="guide.html" aria-current="page" data-i18n="nav.guide">User Guide</a>
+          <a href="https://github.com/Xheldon/yeet" target="_blank" rel="noopener">GitHub</a>
+          <a href="privacy.html" data-i18n="nav.privacy">Privacy</a>
+        </nav>
+
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="guide-hero">
+        <div class="wrap">
+          <h1 data-i18n="guide.title">How to configure Yeet</h1>
+          <p class="guide-hero-sub" data-i18n="guide.sub">
+            A visual walkthrough of adding your own AI models, pairing your desktop over LAN or Cloudflare Workers (including optional RELAY_SECRET), creating custom Tabs, and wiring Yeet into iOS Translate and Share Sheet.
+          </p>
+
+          <nav class="guide-toc" aria-label="Guide sections">
+            <a href="#models"><span class="step-num">01</span><span data-i18n="guide.toc.models">Add AI Models</span></a>
+            <a href="#pairing"><span class="step-num">02</span><span data-i18n="guide.toc.pairing">Pair Desktop &amp; RELAY_SECRET</span></a>
+            <a href="#tabs"><span class="step-num">03</span><span data-i18n="guide.toc.tabs">Manage Tabs &amp; Defaults</span></a>
+            <a href="#add-tab"><span class="step-num">04</span><span data-i18n="guide.toc.addtab">Add Model / Task Tabs</span></a>
+            <a href="#system"><span class="step-num">05</span><span data-i18n="guide.toc.system">iOS Translate &amp; Prompts</span></a>
+          </nav>
+        </div>
+      </section>
+
+      <section class="guide-section" id="models">
+        <div class="wrap guide-grid">
+          <div class="guide-copy">
+            <h2 class="guide-heading">
+              <span class="step-num">01</span>
+              <span data-i18n="guide.s1.title">Add your own AI models (BYOK)</span>
+            </h2>
+            <p class="guide-lead" data-i18n="guide.s1.lead">
+              Yeet does not bundle a cloud AI subscription. Add your own API keys once, and share them across AI Lookup, Full-Text Translate, and custom AI Tabs.
+            </p>
+            <ul class="guide-list">
+              <li data-i18n-html="guide.s1.p1">
+                <strong>Where to open:</strong> Go to <span class="inline-code">Settings → Models &amp; Devices → + Add AI Model</span>.
+              </li>
+              <li data-i18n-html="guide.s1.p2">
+                <strong>Supported providers:</strong> Pick OpenAI, Gemini, Groq, DeepSeek, or any OpenAI-compatible API endpoint by setting the Base URL, Model ID, and API key.
+              </li>
+              <li data-i18n-html="guide.s1.p3">
+                <strong>Keychain storage:</strong> API keys stay strictly inside your device Apple Keychain and are shared securely with the iOS Translate and Share extensions.
+              </li>
+              <li data-i18n-html="guide.s1.p4">
+                <strong>Default model &amp; test:</strong> Turn on <strong>Use as Default Model</strong> if you want AI Lookup and Full-Text Translate to use it automatically, then tap <strong>Test Connection</strong> to verify before saving.
+              </li>
+            </ul>
+          </div>
+
+          <aside class="phone-aside">
+            <div class="phone-bezel">
+              <div class="phone-screen">
+                <div class="phone-island" aria-hidden="true"></div>
+                <img
+                  src="assets/guide-model-en.webp"
+                  data-i18n-src="assets/guide-model-{lang}.webp"
+                  width="560"
+                  height="1218"
+                  loading="lazy"
+                  alt="Add AI Model screen in Yeet"
+                />
+              </div>
+            </div>
+            <p class="phone-caption" data-i18n="guide.s1.caption">Settings → Models &amp; Devices → Add AI Model</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="guide-section" id="pairing">
+        <div class="wrap guide-grid">
+          <div class="guide-copy">
+            <h2 class="guide-heading">
+              <span class="step-num">02</span>
+              <span data-i18n="guide.s2.title">Pair your computer via QR &amp; optional RELAY_SECRET</span>
+            </h2>
+            <p class="guide-lead" data-i18n="guide.s2.lead">
+              Connect your iPhone or iPad directly to your Mac or Windows computer running the open-source yeet-bridge plugin.
+            </p>
+            <ul class="guide-list">
+              <li data-i18n-html="guide.s2.p1">
+                <strong>Start the desktop bridge:</strong> Install <span class="inline-code">yeet-bridge</span> (see Quick Start), restart Antigravity, and open <span class="inline-code">http://127.0.0.1:27125/pair</span> on your computer.
+              </li>
+              <li data-i18n-html="guide.s2.p2">
+                <strong>Scan on iPhone:</strong> Open <span class="inline-code">Settings → Models &amp; Devices → Scan QR to connect</span>. On the same Wi-Fi network, Yeet connects directly via Bonjour with zero extra setup.
+              </li>
+              <li data-i18n-html="guide.s2.p3">
+                <strong>Remote access over 5G (optional):</strong> Run <span class="inline-code">tailscale serve --bg 27125</span>, enter a Surge Ponte URL, or deploy the 1-click <a class="link-quiet" href="https://deploy.workers.cloudflare.com/?url=https://github.com/Xheldon/yeet/tree/main/relay" target="_blank" rel="noopener">Cloudflare Workers relay</a> and paste your <span class="inline-code">*.workers.dev</span> URL into <span class="inline-code">/pair</span>, then rescan the QR code.
+              </li>
+            </ul>
+
+            <div class="guide-note">
+              <h3 data-i18n="guide.s2.secretTitle">Where to set Cloudflare RELAY_SECRET (Optional)</h3>
+              <p data-i18n-html="guide.s2.secretIntro">
+                By default, <span class="inline-code">RELAY_SECRET</span> is unset and optional: leave it blank on <span class="inline-code">127.0.0.1:27125/pair</span> to use zero-config deployment (every mobile request is already verified at the edge by your per-device <span class="inline-code">SHA-256</span> token hash). If you want an extra lock restricting which desktop bridge can connect to your Worker URL:
+              </p>
+              <ol>
+                <li data-i18n-html="guide.s2.secret1">
+                  Open <strong>Cloudflare Dashboard</strong> → <strong>Compute (Workers)</strong> → <strong>Workers &amp; Pages</strong> → click your deployed <span class="inline-code">yeet-relay</span> Worker.
+                </li>
+                <li data-i18n-html="guide.s2.secret2">
+                  Go to <strong>Settings</strong> → <strong>Variables and Secrets</strong> → click <strong>+ Add</strong>.
+                </li>
+                <li data-i18n-html="guide.s2.secret3">
+                  Set Type to <strong>Secret</strong>, Variable name to <span class="inline-code">RELAY_SECRET</span>, and Value to any random password (e.g. from <span class="inline-code">openssl rand -hex 24</span>), then click <strong>Deploy</strong>.
+                </li>
+                <li data-i18n-html="guide.s2.secret4">
+                  Paste the exact same password into the <span class="inline-code">RELAY_SECRET</span> input on <span class="inline-code">http://127.0.0.1:27125/pair</span> and click <strong>Save &amp; Connect</strong>.
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <aside class="phone-aside">
+            <div class="phone-bezel">
+              <div class="phone-screen">
+                <div class="phone-island" aria-hidden="true"></div>
+                <img
+                  src="assets/pair-en.webp?v=3"
+                  data-i18n-src="assets/pair-{lang}.webp?v=3"
+                  width="560"
+                  height="1218"
+                  loading="lazy"
+                  alt="Models and Devices screen showing paired computer and Scan QR to connect"
+                />
+              </div>
+            </div>
+            <p class="phone-caption" data-i18n="guide.s2.caption">Settings → Models &amp; Devices → Scan QR to connect</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="guide-section" id="tabs">
+        <div class="wrap guide-grid">
+          <div class="guide-copy">
+            <h2 class="guide-heading">
+              <span class="step-num">03</span>
+              <span data-i18n="guide.s3.title">Manage Tabs &amp; set default entry points</span>
+            </h2>
+            <p class="guide-lead" data-i18n="guide.s3.lead">
+              Control which channels appear in the top Tab bar and pick a different default landing Tab for each iOS entry surface.
+            </p>
+            <ul class="guide-list">
+              <li data-i18n-html="guide.s3.p1">
+                <strong>Per-entry defaults:</strong> In <span class="inline-code">Settings → Tab Management</span>, assign separate default Tabs for <strong>Opening App</strong> (for example Dictionary), <strong>System Translate Menu</strong> (Dictionary or AI Lookup), and <strong>System Share Menu</strong> (for example your Antigravity project Tab).
+              </li>
+              <li data-i18n-html="guide.s3.p2">
+                <strong>Reorder &amp; toggle:</strong> Long-press and drag any row (or tap <strong>Edit</strong>) to change the left-to-right Tab order everywhere in Yeet. Toggle switches to show or hide individual Tabs.
+              </li>
+              <li data-i18n-html="guide.s3.p3">
+                <strong>Offline dictionary scope:</strong> The built-in 0ms offline dictionary currently supports <strong>English ↔ Chinese</strong> only. For other languages, enable AI Lookup or add a custom AI Model Tab.
+              </li>
+            </ul>
+          </div>
+
+          <aside class="phone-aside">
+            <div class="phone-bezel">
+              <div class="phone-screen">
+                <div class="phone-island" aria-hidden="true"></div>
+                <img
+                  src="assets/guide-tabs-en.webp"
+                  data-i18n-src="assets/guide-tabs-{lang}.webp"
+                  width="560"
+                  height="1218"
+                  loading="lazy"
+                  alt="Tab Management screen with default entry tabs and available tabs"
+                />
+              </div>
+            </div>
+            <p class="phone-caption" data-i18n="guide.s3.caption">Settings → Tab Management</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="guide-section" id="add-tab">
+        <div class="wrap guide-grid">
+          <div class="guide-copy">
+            <h2 class="guide-heading">
+              <span class="step-num">04</span>
+              <span data-i18n="guide.s4.title">Add custom AI Model &amp; Task Service Tabs</span>
+            </h2>
+            <p class="guide-lead" data-i18n="guide.s4.lead">
+              Tap + Add Tab at the bottom of Tab Management to build dedicated one-tap channels for specific models, desktop workspaces, or webhooks.
+            </p>
+            <ul class="guide-list">
+              <li data-i18n-html="guide.s4.p1">
+                <strong>Antigravity Task Service Tab:</strong> Select <strong>Antigravity</strong> as the Service, pick your paired computer, and tap <strong>Refresh projects &amp; chats</strong>. Bind a default target project (such as <span class="inline-code">paper-digest</span> or <span class="inline-code">issue-triage</span>), choose whether to start a new conversation or append to an existing one, pick an optional Model Tier, and attach tab-specific Preset Prompts.
+              </li>
+              <li data-i18n-html="guide.s4.p2">
+                <strong>Custom AI Model Tab:</strong> Select <strong>AI Model</strong> as the Service, choose any model you added in Step 01 (OpenAI, Gemini, Groq, DeepSeek, etc.), and write a tailored system prompt such as grammar coaching, code review, or concise TL;DR.
+              </li>
+              <li data-i18n-html="guide.s4.p3">
+                <strong>Custom HTTP Webhook Tab:</strong> Select <strong>HTTP</strong> to send highlighted text or shared pages straight to your own automation server, n8n workflow, or private webhook.
+              </li>
+            </ul>
+          </div>
+
+          <aside class="phone-aside">
+            <div class="phone-bezel">
+              <div class="phone-screen">
+                <div class="phone-island" aria-hidden="true"></div>
+                <img
+                  src="assets/guide-add-tab-en.webp"
+                  data-i18n-src="assets/guide-add-tab-{lang}.webp"
+                  width="560"
+                  height="1218"
+                  loading="lazy"
+                  alt="Add Tab modal configuring an Antigravity task service target"
+                />
+              </div>
+            </div>
+            <p class="phone-caption" data-i18n="guide.s4.caption">Tab Management → + Add Tab</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="guide-section" id="system">
+        <div class="wrap guide-grid">
+          <div class="guide-copy">
+            <h2 class="guide-heading">
+              <span class="step-num">05</span>
+              <span data-i18n="guide.s5.title">Set as Default iOS Translation App &amp; Preset Prompts</span>
+            </h2>
+            <p class="guide-lead" data-i18n="guide.s5.lead">
+              Wire Yeet into iOS system menus so you never have to copy-paste between apps.
+            </p>
+            <ul class="guide-list">
+              <li data-i18n-html="guide.s5.p1">
+                <strong>Default Translation App:</strong> Tap <strong>Set as Default Translation App</strong> inside Yeet Settings (or go to iOS <span class="inline-code">Settings → Apps → Default Apps → Translation → Yeet</span>). Highlight any term in Safari, Mail, or PDFs and tap <strong>Translate</strong> to launch Yeet inline.
+              </li>
+              <li data-i18n-html="guide.s5.p2">
+                <strong>Global Preset Prompts:</strong> Open <span class="inline-code">Settings → Global Preset Prompts</span> to manage reusable one-tap instructions (such as summarizing an article or diagnosing a screenshot) available inside both Share Sheet and Translate panels.
+              </li>
+              <li data-i18n-html="guide.s5.p3">
+                <strong>Pin Yeet in iOS Share Sheet:</strong> In Safari or Photos, tap Share, scroll the app icon row to the far right, tap <strong>More → Edit</strong>, and add <strong>Yeet</strong> to Favorites so it sits at the front.
+              </li>
+            </ul>
+          </div>
+
+          <aside class="phone-aside">
+            <div class="phone-bezel">
+              <div class="phone-screen">
+                <div class="phone-island" aria-hidden="true"></div>
+                <img
+                  src="assets/guide-settings-en.webp"
+                  data-i18n-src="assets/guide-settings-{lang}.webp"
+                  width="560"
+                  height="1218"
+                  loading="lazy"
+                  alt="Yeet Settings screen showing Global Preset Prompts and Default Translation App"
+                />
+              </div>
+            </div>
+            <p class="phone-caption" data-i18n="guide.s5.caption">Settings → Global Preset Prompts &amp; Default Translation App</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="closing-band">
+        <div class="wrap">
+          <h2 data-i18n="guide.close.title">Ready to start?</h2>
+          <p data-i18n="guide.close.sub">
+            Install yeet-bridge on your computer, grab the open TestFlight beta on iOS, or open an issue on GitHub if you hit any snag.
+          </p>
+          <div class="closing-actions">
+            <a class="btn-primary" href="index.html#quickstart" data-i18n="guide.close.cta">Back to Quick Start</a>
+            <a class="link-quiet" href="https://github.com/Xheldon/yeet/issues" target="_blank" rel="noopener" data-i18n="guide.close.issues">
+              Ask a question on GitHub
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>Yeet · Built by Xheldon</span>
+        <div class="footer-links">
+          <a href="index.html" data-i18n="nav.home">Home</a>
+          <a href="guide.html" data-i18n="nav.guide">User Guide</a>
+          <a href="https://github.com/Xheldon/yeet" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Xheldon/yeet/tree/main/relay" target="_blank" rel="noopener">Cloudflare Relay</a>
+          <a href="privacy.html" data-i18n="nav.privacy">Privacy</a>
+          <a href="mailto:xheldondev@gmail.com">xheldondev@gmail.com</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js?v=6"></script>
+  </body>
+</html>
