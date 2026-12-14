@@ -82,9 +82,11 @@ type BridgeServer struct {
 	mu     sync.RWMutex
 	config BridgeConfig
 
-	httpClient  *http.Client
-	bonjourCmd  *exec.Cmd
-	relayClient *RelayClient
+	httpClient       *http.Client
+	bonjourCmd       *exec.Cmd
+	relayClient      *RelayClient
+	cleanupMu        sync.Mutex
+	lastInboxCleanup time.Time
 }
 
 func defaultDataDir() string {
@@ -559,7 +561,7 @@ func (s *BridgeServer) handleHealthz(w http.ResponseWriter, r *http.Request) {
 	}
 	resp := s.backendCapabilities()
 	resp["ok"] = true
-	resp["version"] = "0.2.0"
+	resp["version"] = "0.2.1"
 	s.mu.RLock()
 	resp["hostName"] = s.config.HostName
 	resp["connectionID"] = s.config.ConnectionID
@@ -610,7 +612,24 @@ func (s *BridgeServer) handlePairConfirm(w http.ResponseWriter, r *http.Request)
 	})
 }
 
-const maxAttachmentBytes = 20 * 1024 * 1024 // 20 MB
+const (
+	maxAttachmentBytes      = 20 * 1024 * 1024 // 20 MB
+	defaultInboxRetention   = 14 * 24 * time.Hour
+	inboxCleanupInterval    = 24 * time.Hour
+	inboxCleanupCheckPeriod = 1 * time.Hour
+)
+
+func inboxRetention() time.Duration {
+	if raw := strings.TrimSpace(os.Getenv("YEET_BRIDGE_INBOX_TTL_DAYS")); raw != "" {
+		if days, err := strconv.Atoi(raw); err == nil {
+			if days <= 0 {
+				return 0
+			}
+			return time.Duration(days) * 24 * time.Hour
+		}
+	}
+	return defaultInboxRetention
+}
 
 func sanitizeFilename(name string) string {
 	base := filepath.Base(strings.TrimSpace(name))
@@ -643,6 +662,77 @@ func sanitizeFilename(name string) string {
 
 func (s *BridgeServer) inboxDir() string {
 	return filepath.Join(s.dataDir, "inbox")
+}
+
+// cleanExpiredInbox deletes regular files directly inside inbox/ whose modification
+// time is older than maxAge (measured against wall-clock time). Directories and symlinks are ignored.
+func (s *BridgeServer) cleanExpiredInbox(now time.Time, maxAge time.Duration) int {
+	wallNow := now.Round(0)
+	s.cleanupMu.Lock()
+	s.lastInboxCleanup = wallNow
+	s.cleanupMu.Unlock()
+
+	if maxAge <= 0 {
+		return 0
+	}
+	dir := s.inboxDir()
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return 0
+	}
+	removed := 0
+	for _, entry := range entries {
+		if !entry.Type().IsRegular() {
+			continue
+		}
+		info, err := entry.Info()
+		if err != nil {
+			continue
+		}
+		if wallNow.Sub(info.ModTime().Round(0)) > maxAge {
+			if err := os.Remove(filepath.Join(dir, entry.Name())); err == nil {
+				removed++
+			}
+		}
+	}
+	if removed > 0 {
+		log.Printf("[yeet-bridge] Cleaned %d expired inbox attachment(s) older than %d days", removed, int(maxAge/(24*time.Hour)))
+	}
+	return removed
+}
+
+func (s *BridgeServer) maybeCleanInboxIfDue(now time.Time, maxAge time.Duration) {
+	if maxAge <= 0 {
+		return
+	}
+	wallNow := now.Round(0)
+	s.cleanupMu.Lock()
+	due := s.lastInboxCleanup.IsZero() || wallNow.Sub(s.lastInboxCleanup) >= inboxCleanupInterval
+	s.cleanupMu.Unlock()
+	if due {
+		s.cleanExpiredInbox(wallNow, maxAge)
+	}
+}
+
+func (s *BridgeServer) startInboxCleaner(ctx context.Context, maxAge time.Duration) {
+	if maxAge <= 0 {
+		return
+	}
+	s.cleanExpiredInbox(time.Now(), maxAge)
+	go func() {
+		// Poll wall-clock every hour so laptop lid-close sleep (which pauses Go's monotonic ticker)
+		// still triggers the daily 24h cleanup promptly after wake.
+		ticker := time.NewTicker(inboxCleanupCheckPeriod)
+		defer ticker.Stop()
+		for {
+			select {
+			case <-ctx.Done():
+				return
+			case <-ticker.C:
+				s.maybeCleanInboxIfDue(time.Now(), maxAge)
+			}
+		}
+	}()
 }
 
 func (s *BridgeServer) validateAttachmentPaths(paths []string) []string {
@@ -770,6 +860,7 @@ func (s *BridgeServer) handleAttachments(w http.ResponseWriter, r *http.Request)
 		"size":     len(rawData),
 		"mimeType": mimeType,
 	})
+	go s.maybeCleanInboxIfDue(time.Now(), inboxRetention())
 }
 
 func (s *BridgeServer) handleProjects(w http.ResponseWriter, r *http.Request) {
@@ -1102,6 +1193,10 @@ func main() {
 		Handler:           srv.routes(),
 		ReadHeaderTimeout: 10 * time.Second,
 	}
+
+	cleanCtx, stopCleaner := context.WithCancel(context.Background())
+	defer stopCleaner()
+	srv.startInboxCleaner(cleanCtx, inboxRetention())
 
 	srv.startBonjour()
 	defer srv.stopBonjour()
